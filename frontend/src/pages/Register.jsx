@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import styles from './AuthForm.module.css';
@@ -57,7 +58,14 @@ export const Register = () => {
         password,
         role,
         ...(role === 'ambulance' ? { licenseNo, vehicleNo, vehicleType, baseLocation } : {}),
-        ...(role === 'hospital' ? { hospitalName, registrationNo, address, contactNo, bedCapacity: parseInt(bedCapacity, 10), availableBeds: parseInt(availableBeds, 10) } : {})
+        ...(role === 'hospital' ? {
+          hospitalName,
+          registrationNo,
+          address,
+          contactNo,
+          bedCapacity: parseInt(bedCapacity, 10),
+          availableBeds: parseInt(availableBeds, 10)
+        } : {})
       };
 
       const res = await registerUser(payload);
@@ -172,6 +180,11 @@ export const Register = () => {
           </form>
         )}
       </div>
+
+      {/* Project Credits */}
+      <p className={styles.credits}>
+        Designed &amp; Developed by Samuel Joshua, Jaffer Hameed, Kishan Kumar &amp; Vaibhav
+      </p>
     </div>
   );
 };
