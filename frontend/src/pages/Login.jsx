@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import styles from './AuthForm.module.css';
@@ -77,9 +78,7 @@ export const Login = () => {
 
       if (res.success) {
         login(res.user, res.tokens);
-        // Route according to role
         if (role === 'user') {
-          // If first login or permissions needed, go to permissions setup
           navigate('/permissions');
         } else if (role === 'ambulance') {
           navigate('/ambulance-dashboard');
@@ -133,7 +132,6 @@ export const Login = () => {
         )}
 
         <form className={styles.form} onSubmit={handleSubmit}>
-          {/* 1. Email input */}
           <Input
             label="Email Address"
             type="email"
@@ -143,7 +141,6 @@ export const Login = () => {
             required
           />
 
-          {/* 2. "Send OTP" step */}
           <div className={styles.otpRow}>
             <div style={{ flex: 1 }}>
               <Input
@@ -166,7 +163,6 @@ export const Login = () => {
             </Button>
           </div>
 
-          {/* 3. Password field */}
           <Input
             label="Password"
             type="password"
@@ -176,22 +172,24 @@ export const Login = () => {
             required
           />
 
-          {/* 4. Forgot Password link */}
           <div className={styles.forgotLink}>
             <Link to="/forgot-password">Forgot Password?</Link>
           </div>
 
-          {/* 5. Login button */}
           <Button variant="primary" type="submit" size="large" fullWidth disabled={loading}>
             {loading ? 'Authenticating...' : 'Login'}
           </Button>
 
-          {/* 6. Don't have account link */}
           <div className={styles.switchLink}>
             Don't have an account? <Link to={`/register/${role}`}>Create one</Link>
           </div>
         </form>
       </div>
+
+      {/* Project Credits */}
+      <p className={styles.credits}>
+        Designed &amp; Developed by Samuel Joshua, Jaffer Hameed, Kishan Kumar &amp; Vaibhav
+      </p>
     </div>
   );
 };
