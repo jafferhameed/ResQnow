@@ -48,3 +48,13 @@
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
+
+.credits {
+  margin: 18px auto 0;
+  padding: 0 12px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0.8;
+}
